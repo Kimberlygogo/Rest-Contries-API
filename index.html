@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>REST Countries Explorer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f5f5f5;
+      color: #000;
+      transition: all 0.3s;
+    }
+    h1 {
+      text-align: center;
+    }
+    .controls {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    #dark-mode-toggle, #search-input, #region-select, #sort-select {
+      padding: 8px;
+      margin: 5px;
+      font-size: 16px;
+    }
+    #search-input, #region-select, #sort-select {
+      width: 180px;
+    }
+    #countries-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 15px;
+    }
+    .country {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .country:hover {
+      transform: scale(1.05);
+    }
+    .country img {
+      width: 100px;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .country strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    /* Modal Styles */
+    #modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    #modal-content {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 500px;
+      text-align: center;
+      position: relative;
+      transition: all 0.3s;
+    }
+    #modal img {
+      width: 200px;
+      height: auto;
+      margin-bottom: 15px;
+      border-radius: 5px;
+    }
+    #modal-close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>REST Countries Explorer</h1>
+
+  <div class="controls">
+    <button id="dark-mode-toggle">🌙 Dark Mode</button>
+    <input type="text" id="search-input" placeholder="Search countries...">
+    
+    <select id="region-select">
+      <option value="">All Regions</option>
+      <option value="Africa">Africa</option>
+      <option value="Americas">Americas</option>
+      <option value="Asia">Asia</option>
+      <option value="Europe">Europe</option>
+      <option value="Oceania">Oceania</option>
+      <option value="Antarctic">Antarctic</option>
+    </select>
+
+    <select id="sort-select">
+      <option value="">Sort</option>
+      <option value="asc">A → Z</option>
+      <option value="desc">Z → A</option>
+    </select>
+  </div>
+
+  <div id="countries-container"></div>
+
+  <!-- Modal for Country Details -->
+  <div id="modal">
+    <div id="modal-content">
+      <span id="modal-close">&times;</span>
+      <img id="modal-flag" src="" alt="Flag">
+      <h2 id="modal-name"></h2>
+      <p><strong>Capital:</strong> <span id="modal-capital"></span></p>
+      <p><strong>Region:</strong> <span id="modal-region"></span></p>
+      <p><strong>Population:</strong> <span id="modal-population"></span></p>
+      <p><strong>Languages:</strong> <span id="modal-languages"></span></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
